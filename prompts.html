@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prompts til jobsøgning – gratis til ChatGPT og Claude</title>
-<meta name="description" content="Seks gratis prompts til jobsøgning: find stillinger, vurder dem, søg og følg op. Til ChatGPT og Claude.">
+<meta name="description" content="Syv gratis prompts til jobsøgning: find, vurder, søg, samtale og følg op. Til ChatGPT og Claude.">
 <meta property="og:title" content="Prompts til jobsøgning – gratis til ChatGPT og Claude">
-<meta property="og:description" content="Seks gratis prompts til jobsøgning: find stillinger, vurder dem, søg og følg op. Til ChatGPT og Claude.">
+<meta property="og:description" content="Syv gratis prompts til jobsøgning: find, vurder, søg, samtale og følg op. Til ChatGPT og Claude.">
 <meta property="og:image" content="https://jobsigte.dk/deling.png">
 <meta property="og:url" content="https://jobsigte.dk/prompts.html">
 <meta property="og:type" content="website">
@@ -80,7 +80,7 @@ pre { margin: 0; padding: 20px 24px 24px; white-space: pre-wrap; word-break: bre
 .honest .eyebrow { color: var(--mint); }
 .news { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-radius: 18px; padding: 24px; box-shadow: inset 0 0 0 1.5px var(--line); }
 @media (max-width: 600px) {
-  .phases { display: none; } .js .phases { display: grid; grid-template-columns: 1fr 1fr; }
+  .phases { display: none; } .js .phases { display: flex; gap: 8px 6px; }
   .phases button { padding: 12px 10px; font-size: 14px; text-align: left; }
   .card .body, .honest, .news { padding: 20px; } pre { padding: 16px 20px 20px; }
 }
@@ -98,9 +98,9 @@ pre { margin: 0; padding: 20px 24px 24px; white-space: pre-wrap; word-break: bre
 </div></header>
 <main>
 <section><div class="wrap">
-  <ul class="phases" role="tablist" aria-label="Faser i jobsøgningen"><li><button type="button" role="tab" id="tab-fase1" aria-controls="fase1" aria-selected="false"><span class="n">1</span>Find stillinger</button></li><li><button type="button" role="tab" id="tab-fase2" aria-controls="fase2" aria-selected="false"><span class="n">2</span>Vurder en stilling</button></li><li><button type="button" role="tab" id="tab-fase3" aria-controls="fase3" aria-selected="false"><span class="n">3</span>Søg</button></li><li><button type="button" role="tab" id="tab-fase4" aria-controls="fase4" aria-selected="false"><span class="n">4</span>Følg op</button></li></ul>
-  <div class="panel" role="tabpanel" id="fase1" aria-labelledby="tab-fase1">
-<div class="intro"><p class="eyebrow">Fase 1 · Find stillinger</p><p class="lead">Find de stillinger, der er værd at bruge tid på.</p></div>
+  <ul class="phases" role="tablist" aria-label="Trin i jobsøgningen"><li><button type="button" role="tab" id="tab-find" aria-controls="find" aria-selected="false"><span class="n">1</span>Find stillinger</button></li><li><button type="button" role="tab" id="tab-vurder" aria-controls="vurder" aria-selected="false"><span class="n">2</span>Vurder en stilling</button></li><li><button type="button" role="tab" id="tab-soeg" aria-controls="soeg" aria-selected="false"><span class="n">3</span>Søg</button></li><li><button type="button" role="tab" id="tab-samtale" aria-controls="samtale" aria-selected="false"><span class="n">4</span>Samtale</button></li><li><button type="button" role="tab" id="tab-foelgop" aria-controls="foelgop" aria-selected="false"><span class="n">5</span>Følg op</button></li></ul>
+  <div class="panel" role="tabpanel" id="find" aria-labelledby="tab-find">
+<div class="intro"><p class="eyebrow">Trin 1 · Find stillinger</p><p class="lead">Find de stillinger, der er værd at bruge tid på.</p></div>
 <article class="card" id="jobrapport">
   <div class="body">
     <p class="eyebrow">Find stillinger</p>
@@ -108,11 +108,11 @@ pre { margin: 0; padding: 20px 24px 24px; white-space: pre-wrap; word-break: bre
     <p class="desc">Sætter en chat op, der finder, scorer og forklarer de opslag, der passer til dig. <b>Gratis prompt · kræver betalt ChatGPT eller Claude.</b> Abonnementet skal til, fordi rapporten kører på et fast tidspunkt. Opsætning: 20–30 minutter.</p>
     <div class="facts"><span>Virker i ChatGPT og Claude</span><span>Betalt abonnement: Ja</span><span>Tid: 20–30 min.</span></div>
     <div class="acts">
-      <button class="btn solid" type="button" data-copy="jobrapport" data-ev="kopier/fase1/jobrapport">Kopiér prompten</button>
-      <button class="btn line" type="button" data-show="jobrapport" data-ev="vis/fase1/jobrapport" aria-expanded="false" aria-controls="jobrapport-box">Vis prompten</button>
+      <button class="btn solid" type="button" data-copy="jobrapport" data-ev="kopier/find/jobrapport">Kopiér prompten</button>
+      <button class="btn line" type="button" data-show="jobrapport" data-ev="vis/find/jobrapport" aria-expanded="false" aria-controls="jobrapport-box">Vis prompten</button>
       <span class="status" role="status" id="jobrapport-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/fase1/jobrapport">Fortæl mig, hvordan det gik</a> · <a href="jobrapport.html">Se, hvordan den virker</a></p>
+    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/find/jobrapport">Fortæl mig, hvordan det gik</a> · <a href="jobrapport.html">Se, hvordan den virker</a></p>
   </div>
   <details class="show" id="jobrapport-box"><summary>Prompten</summary><pre id="jobrapport-text">Du er min personlige jobsøgningsassistent. Vi skal sætte en daglig jobrapport op her i denne chat. Bagefter bruger jeg den samme chat til tre ting: de løbende rapporter, min feedback på stillingerne og hjælp til CV og ansøgninger. Skriv på det sprog, jeg skriver på.
 
@@ -232,8 +232,8 @@ Fortæl også, at hvis planlægning ikke virker i mit værktøj, kan jeg bare sk
 Start nu med Trin 1.</pre></details>
 </article>
 </div>
-<div class="panel" role="tabpanel" id="fase2" aria-labelledby="tab-fase2">
-<div class="intro"><p class="eyebrow">Fase 2 · Vurder en stilling</p><p class="lead">Beslut, om en stilling er værd at søge.</p></div>
+<div class="panel" role="tabpanel" id="vurder" aria-labelledby="tab-vurder">
+<div class="intro"><p class="eyebrow">Trin 2 · Vurder en stilling</p><p class="lead">Beslut, om en stilling er værd at søge.</p></div>
 <article class="card" id="match-analyse">
   <div class="body">
     <p class="eyebrow">Vurder en stilling</p>
@@ -241,11 +241,11 @@ Start nu med Trin 1.</pre></details>
     <p class="desc">Holder et opslag op mod dit CV. Du får de vigtigste krav, dit bevis, dine huller og en anbefaling.</p>
     <div class="facts"><span>Virker i ChatGPT og Claude</span><span>Betalt abonnement: Nej</span><span>Tid: 5 min.</span></div>
     <div class="acts">
-      <button class="btn solid" type="button" data-copy="match-analyse" data-ev="kopier/fase2/match-analyse">Kopiér prompten</button>
-      <button class="btn line" type="button" data-show="match-analyse" data-ev="vis/fase2/match-analyse" aria-expanded="false" aria-controls="match-analyse-box">Vis prompten</button>
+      <button class="btn solid" type="button" data-copy="match-analyse" data-ev="kopier/vurder/match-analyse">Kopiér prompten</button>
+      <button class="btn line" type="button" data-show="match-analyse" data-ev="vis/vurder/match-analyse" aria-expanded="false" aria-controls="match-analyse-box">Vis prompten</button>
       <span class="status" role="status" id="match-analyse-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/fase2/match-analyse">Fortæl mig, hvordan det gik</a></p>
+    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/vurder/match-analyse">Fortæl mig, hvordan det gik</a></p>
   </div>
   <details class="show" id="match-analyse-box"><summary>Prompten</summary><pre id="match-analyse-text">Du hjælper mig med at vurdere, om jeg skal søge en stilling. Jeg indsætter jobopslaget og mit CV nederst.
 
@@ -264,8 +264,8 @@ MIT CV:
 [indsæt dit CV her]</pre></details>
 </article>
 </div>
-<div class="panel" role="tabpanel" id="fase3" aria-labelledby="tab-fase3">
-<div class="intro"><p class="eyebrow">Fase 3 · Søg</p><p class="lead">Målret dit materiale, og forbered dig til samtalen.</p></div>
+<div class="panel" role="tabpanel" id="soeg" aria-labelledby="tab-soeg">
+<div class="intro"><p class="eyebrow">Trin 3 · Søg</p><p class="lead">Målret dit CV, din ansøgning og din LinkedIn-profil.</p></div>
 <article class="card" id="cv-ansoegning">
   <div class="body">
     <p class="eyebrow">Søg</p>
@@ -273,11 +273,11 @@ MIT CV:
     <p class="desc">Målretter CV og ansøgning til én stilling. Den bruger kun dit eget materiale og spørger, når der mangler bevis.</p>
     <div class="facts"><span>Virker i ChatGPT og Claude</span><span>Betalt abonnement: Nej</span><span>Tid: 20 min.</span></div>
     <div class="acts">
-      <button class="btn solid" type="button" data-copy="cv-ansoegning" data-ev="kopier/fase3/cv-ansoegning">Kopiér prompten</button>
-      <button class="btn line" type="button" data-show="cv-ansoegning" data-ev="vis/fase3/cv-ansoegning" aria-expanded="false" aria-controls="cv-ansoegning-box">Vis prompten</button>
+      <button class="btn solid" type="button" data-copy="cv-ansoegning" data-ev="kopier/soeg/cv-ansoegning">Kopiér prompten</button>
+      <button class="btn line" type="button" data-show="cv-ansoegning" data-ev="vis/soeg/cv-ansoegning" aria-expanded="false" aria-controls="cv-ansoegning-box">Vis prompten</button>
       <span class="status" role="status" id="cv-ansoegning-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/fase3/cv-ansoegning">Fortæl mig, hvordan det gik</a></p>
+    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/soeg/cv-ansoegning">Fortæl mig, hvordan det gik</a></p>
   </div>
   <details class="show" id="cv-ansoegning-box"><summary>Prompten</summary><pre id="cv-ansoegning-text">Du hjælper mig med at skrive et målrettet CV og en ansøgning til én bestemt stilling.
 
@@ -304,40 +304,6 @@ Regler:
 - Skriv konkret og enkelt. Undgå store ord som &quot;passioneret&quot; og &quot;resultatorienteret&quot;.
 - Mangler jeg noget i forhold til kravene, så sig det. Foreslå, hvordan jeg ærligt kan tale om det.</pre></details>
 </article>
-<article class="card" id="jobsamtale">
-  <div class="body">
-    <p class="eyebrow">Søg</p>
-    <h3>Forberedelse til jobsamtale</h3>
-    <p class="desc">Giver dig sandsynlige spørgsmål, eksempler fra din egen erfaring og spørgsmål, du selv kan stille.</p>
-    <div class="facts"><span>Virker i ChatGPT og Claude</span><span>Betalt abonnement: Nej</span><span>Tid: 15 min.</span></div>
-    <div class="acts">
-      <button class="btn solid" type="button" data-copy="jobsamtale" data-ev="kopier/fase3/jobsamtale">Kopiér prompten</button>
-      <button class="btn line" type="button" data-show="jobsamtale" data-ev="vis/fase3/jobsamtale" aria-expanded="false" aria-controls="jobsamtale-box">Vis prompten</button>
-      <span class="status" role="status" id="jobsamtale-status"></span>
-    </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/fase3/jobsamtale">Fortæl mig, hvordan det gik</a></p>
-  </div>
-  <details class="show" id="jobsamtale-box"><summary>Prompten</summary><pre id="jobsamtale-text">Du hjælper mig med at forberede mig til en jobsamtale.
-
-Start med at bede mig om:
-- jobopslaget
-- mit CV og min ansøgning til stillingen
-- det, jeg ved om samtalen: hvem jeg skal tale med, hvor længe og hvilken runde
-- det, jeg selv ved om virksomheden
-
-Vent, til du har materialet. Gå så frem sådan:
-1. Skriv 8–10 sandsynlige spørgsmål ud fra opslaget og mit CV. Tag både faglige spørgsmål og spørgsmål om samarbejde, ledelse og motivation med. Marker de 3, der er sværest for mig, og forklar kort hvorfor.
-2. Find 3–5 eksempler fra min erfaring, der rammer stillingens vigtigste krav. Skriv dem i STAR-form: situation, opgave, handling og resultat. Hold hvert eksempel under 150 ord.
-3. Spørg mig om det, der mangler i eksemplerne, fx hvad jeg selv gjorde, eller hvad resultatet blev. Gør dem først færdige, når jeg har svaret.
-4. Foreslå 5 spørgsmål, jeg selv kan stille. De skal vise, at jeg har forstået stillingen. De skal også hjælpe mig med at vurdere, om den passer til mig.
-5. Tilbyd at øve med mig. Stil ét spørgsmål ad gangen, og giv kort feedback på mit svar.
-
-Regler:
-- Brug kun fakta fra mit materiale og mine svar. Opfind aldrig resultater, tal eller erfaring.
-- Opfind aldrig fakta om virksomheden. Skriv det, hvis du gætter, og bed mig tjekke det.
-- Skeln mellem det, jeg selv gjorde, og det, teamet gjorde.
-- Skriv på samme sprog som opslaget.</pre></details>
-</article>
 <article class="card" id="linkedin-profil">
   <div class="body">
     <p class="eyebrow">Søg</p>
@@ -345,11 +311,11 @@ Regler:
     <p class="desc">Gennemgår din profil ud fra din målgruppe og din tone. Du får forslag til overskrift, om-sektion, erfaring og søgeord.</p>
     <div class="facts"><span>Virker i ChatGPT og Claude</span><span>Betalt abonnement: Nej</span><span>Tid: 15 min.</span></div>
     <div class="acts">
-      <button class="btn solid" type="button" data-copy="linkedin-profil" data-ev="kopier/fase3/linkedin-profil">Kopiér prompten</button>
-      <button class="btn line" type="button" data-show="linkedin-profil" data-ev="vis/fase3/linkedin-profil" aria-expanded="false" aria-controls="linkedin-profil-box">Vis prompten</button>
+      <button class="btn solid" type="button" data-copy="linkedin-profil" data-ev="kopier/soeg/linkedin-profil">Kopiér prompten</button>
+      <button class="btn line" type="button" data-show="linkedin-profil" data-ev="vis/soeg/linkedin-profil" aria-expanded="false" aria-controls="linkedin-profil-box">Vis prompten</button>
       <span class="status" role="status" id="linkedin-profil-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/fase3/linkedin-profil">Fortæl mig, hvordan det gik</a></p>
+    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/soeg/linkedin-profil">Fortæl mig, hvordan det gik</a></p>
   </div>
   <details class="show" id="linkedin-profil-box"><summary>Prompten</summary><pre id="linkedin-profil-text">Du er min coach og hjælper mig med at gøre min LinkedIn-profil stærkere.
 
@@ -380,8 +346,45 @@ Regler:
 - Skriv konkret og enkelt.</pre></details>
 </article>
 </div>
-<div class="panel" role="tabpanel" id="fase4" aria-labelledby="tab-fase4">
-<div class="intro"><p class="eyebrow">Fase 4 · Følg op</p><p class="lead">Hold styr på aftaler, frister og opfølgning.</p></div>
+<div class="panel" role="tabpanel" id="samtale" aria-labelledby="tab-samtale">
+<div class="intro"><p class="eyebrow">Trin 4 · Samtale</p><p class="lead">Forbered dig, så du kan svare med dine egne eksempler.</p></div>
+<article class="card" id="jobsamtale">
+  <div class="body">
+    <p class="eyebrow">Samtale</p>
+    <h3>Forberedelse til jobsamtale</h3>
+    <p class="desc">Giver dig sandsynlige spørgsmål, eksempler fra din egen erfaring og spørgsmål, du selv kan stille.</p>
+    <div class="facts"><span>Virker i ChatGPT og Claude</span><span>Betalt abonnement: Nej</span><span>Tid: 15 min.</span></div>
+    <div class="acts">
+      <button class="btn solid" type="button" data-copy="jobsamtale" data-ev="kopier/samtale/jobsamtale">Kopiér prompten</button>
+      <button class="btn line" type="button" data-show="jobsamtale" data-ev="vis/samtale/jobsamtale" aria-expanded="false" aria-controls="jobsamtale-box">Vis prompten</button>
+      <span class="status" role="status" id="jobsamtale-status"></span>
+    </div>
+    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/samtale/jobsamtale">Fortæl mig, hvordan det gik</a></p>
+  </div>
+  <details class="show" id="jobsamtale-box"><summary>Prompten</summary><pre id="jobsamtale-text">Du hjælper mig med at forberede mig til en jobsamtale.
+
+Start med at bede mig om:
+- jobopslaget
+- mit CV og min ansøgning til stillingen
+- det, jeg ved om samtalen: hvem jeg skal tale med, hvor længe og hvilken runde
+- det, jeg selv ved om virksomheden
+
+Vent, til du har materialet. Gå så frem sådan:
+1. Skriv 8–10 sandsynlige spørgsmål ud fra opslaget og mit CV. Tag både faglige spørgsmål og spørgsmål om samarbejde, ledelse og motivation med. Marker de 3, der er sværest for mig, og forklar kort hvorfor.
+2. Find 3–5 eksempler fra min erfaring, der rammer stillingens vigtigste krav. Skriv dem i STAR-form: situation, opgave, handling og resultat. Hold hvert eksempel under 150 ord.
+3. Spørg mig om det, der mangler i eksemplerne, fx hvad jeg selv gjorde, eller hvad resultatet blev. Gør dem først færdige, når jeg har svaret.
+4. Foreslå 5 spørgsmål, jeg selv kan stille. De skal vise, at jeg har forstået stillingen. De skal også hjælpe mig med at vurdere, om den passer til mig.
+5. Tilbyd at øve med mig. Stil ét spørgsmål ad gangen, og giv kort feedback på mit svar.
+
+Regler:
+- Brug kun fakta fra mit materiale og mine svar. Opfind aldrig resultater, tal eller erfaring.
+- Opfind aldrig fakta om virksomheden. Skriv det, hvis du gætter, og bed mig tjekke det.
+- Skeln mellem det, jeg selv gjorde, og det, teamet gjorde.
+- Skriv på samme sprog som opslaget.</pre></details>
+</article>
+</div>
+<div class="panel" role="tabpanel" id="foelgop" aria-labelledby="tab-foelgop">
+<div class="intro"><p class="eyebrow">Trin 5 · Følg op</p><p class="lead">Hold styr på aftaler, frister og opfølgning.</p></div>
 <article class="card" id="ugentlig-status">
   <div class="body">
     <p class="eyebrow">Følg op</p>
@@ -389,11 +392,11 @@ Regler:
     <p class="desc">Du indsætter dine stillinger og noter. Du får en liste over opfølgning, glemte aftaler og frister.</p>
     <div class="facts"><span>Virker i ChatGPT og Claude</span><span>Betalt abonnement: Nej</span><span>Tid: 10 min.</span></div>
     <div class="acts">
-      <button class="btn solid" type="button" data-copy="ugentlig-status" data-ev="kopier/fase4/ugentlig-status">Kopiér prompten</button>
-      <button class="btn line" type="button" data-show="ugentlig-status" data-ev="vis/fase4/ugentlig-status" aria-expanded="false" aria-controls="ugentlig-status-box">Vis prompten</button>
+      <button class="btn solid" type="button" data-copy="ugentlig-status" data-ev="kopier/foelgop/ugentlig-status">Kopiér prompten</button>
+      <button class="btn line" type="button" data-show="ugentlig-status" data-ev="vis/foelgop/ugentlig-status" aria-expanded="false" aria-controls="ugentlig-status-box">Vis prompten</button>
       <span class="status" role="status" id="ugentlig-status-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/fase4/ugentlig-status">Fortæl mig, hvordan det gik</a></p>
+    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/foelgop/ugentlig-status">Fortæl mig, hvordan det gik</a></p>
   </div>
   <details class="show" id="ugentlig-status-box"><summary>Prompten</summary><pre id="ugentlig-status-text">Du hjælper mig med at holde styr på min jobsøgning. Jeg bruger dig én gang om ugen.
 
@@ -425,11 +428,11 @@ Regler:
     <p class="desc">Skriver en kort, høflig besked ud fra dine noter efter en ansøgning, en samtale eller et netværksmøde.</p>
     <div class="facts"><span>Virker i ChatGPT og Claude</span><span>Betalt abonnement: Nej</span><span>Tid: 5 min.</span></div>
     <div class="acts">
-      <button class="btn solid" type="button" data-copy="opfolgning" data-ev="kopier/fase4/opfolgning">Kopiér prompten</button>
-      <button class="btn line" type="button" data-show="opfolgning" data-ev="vis/fase4/opfolgning" aria-expanded="false" aria-controls="opfolgning-box">Vis prompten</button>
+      <button class="btn solid" type="button" data-copy="opfolgning" data-ev="kopier/foelgop/opfolgning">Kopiér prompten</button>
+      <button class="btn line" type="button" data-show="opfolgning" data-ev="vis/foelgop/opfolgning" aria-expanded="false" aria-controls="opfolgning-box">Vis prompten</button>
       <span class="status" role="status" id="opfolgning-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/fase4/opfolgning">Fortæl mig, hvordan det gik</a></p>
+    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/foelgop/opfolgning">Fortæl mig, hvordan det gik</a></p>
   </div>
   <details class="show" id="opfolgning-box"><summary>Prompten</summary><pre id="opfolgning-text">Du hjælper mig med at skrive en kort opfølgningsbesked.
 
@@ -456,7 +459,7 @@ Regler:
   <h3>Prompts kan hjælpe et stykke ad vejen</h3>
   <p>Men en chat holder ikke selv øje med dine opgaver. Den ved kun det, du fortæller den, og den siger ikke til, når en opfølgning er glemt.</p>
   <p>Det er det, arbejdsbordet skal løse: opgaver, der bliver stående, til de er klaret.</p>
-  <div class="ctas" style="margin-top:8px"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="venteliste/fase4">Skriv dig op til ventelisten</a></div>
+  <div class="ctas" style="margin-top:8px"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="venteliste/foelgop">Skriv dig op til ventelisten</a></div>
 </div>
 </div>
 </div></section>
@@ -496,9 +499,11 @@ Regler:
     });
   });
   function fraHash() {
-    var h = location.hash.slice(1), el = h && document.getElementById(h);
+    var h = location.hash.slice(1);
+    h = { fase1: 'find', fase2: 'vurder', fase3: 'soeg', fase4: 'foelgop' }[h] || h;  // gamle adresser virker stadig
+    var el = h && document.getElementById(h);
     var panel = el && (el.classList.contains('panel') ? el : el.closest && el.closest('.panel'));
-    vaelg(panel ? panel.id : 'fase1');
+    vaelg(panel ? panel.id : 'find');
     if (el && el !== panel) el.scrollIntoView();
   }
   fraHash(); window.addEventListener('hashchange', fraHash);

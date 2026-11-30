@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jobsigte – til dig, der søger job</title>
-<meta name="description" content="Jobsigte hjælper dig med at holde styr på jobsøgningen. Start med en gratis jobrapport i din egen ChatGPT eller Claude.">
+<meta name="description" content="Jobsigte hjælper dig gennem jobsøgningen: find, vurder, søg, samtale og følg op. Gratis prompts og en daglig jobrapport i din egen ChatGPT eller Claude.">
 <meta property="og:title" content="Jobsigte – til dig, der søger job">
 <meta property="og:description" content="En gratis jobrapport i din egen AI-chat. Arbejdsbordet til din opfølgning er på vej.">
 <meta property="og:image" content="https://jobsigte.dk/deling.png">
@@ -146,6 +146,60 @@ section + section { border-top: 1px solid var(--line); }
 .signup .act { display: grid; gap: 10px; justify-items: start; }
 .signup small { color: var(--hero-muted); font-size: 13px; }
 
+/* flowet: fem trin fra venstre mod højre, trin 2–5 som stakke (flere stillinger) */
+.flowsec { background: var(--surface); }
+.flowsec.dark { background: var(--hero-bg); color: var(--hero-fg); }
+.flowsec.dark .eyebrow { color: var(--mint); }
+.flowsec.dark .lead { color: var(--hero-muted); }
+section.flowsec, .flowsec + section { border-top: 0; }
+.bracket { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); column-gap: 30px; margin: 4px 0 20px; }
+.bracket span { grid-column: 2 / 6; border-top: 1.5px solid var(--sage); padding-top: 8px; text-align: center; font: 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bracket i { font-style: normal; display: none; }
+.dark .bracket span { color: var(--mint); border-color: #5E8C7E; }
+.fl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 30px; }
+.fl li { position: relative; display: flex; }
+.fl li + li::before { content: "→"; position: absolute; left: -23px; top: 50%; transform: translateY(-50%); color: var(--sage); font-size: 20px; }
+.dark .fl li + li::before { color: var(--mint); }
+.fc { flex: 1; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 6px; border-radius: 16px; padding: 18px 16px; background: var(--card); color: var(--card-fg); box-shadow: inset 0 0 0 1.5px var(--line); text-decoration: none; }
+.lay, .lay::after { position: absolute; inset: 0; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); }
+.lay { transform: translate(10px,-10px); opacity: .55; z-index: 0; }
+.lay::after { content: ""; transform: translate(-5px,5px); }
+.fn { font: 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fc h3 { font-size: 18px; line-height: 1.2; }
+.fc p { font-size: 14.5px; color: var(--muted); }
+.who { margin-top: auto; align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--mist); color: var(--slate); }
+.flnote { margin-top: 22px; color: var(--muted); font-size: 15px; }
+.dark .fc { background: #163F35; color: var(--hero-fg); box-shadow: inset 0 0 0 1.5px #2C5A4E; }
+.dark .lay, .dark .lay::after { background: #163F35; box-shadow: inset 0 0 0 1.5px #2C5A4E; }
+.dark .fn { color: var(--mint); }
+.dark .fc p { color: var(--hero-muted); }
+.dark .who { background: #22574A; color: #D8EEE4; }
+.go { font-size: 14px; font-weight: 600; color: var(--mint); margin-top: 6px; }
+.dark .fc:hover { box-shadow: inset 0 0 0 1.5px var(--mint); }
+.fc:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.dark li.auto .fc { background: var(--mint); color: #0F2A24; box-shadow: none; }
+.dark li.auto .fn, .dark li.auto .fc p, .dark li.auto .go { color: #17614C; }
+.dark li.auto .who { background: #0F3D33; color: var(--mint); }
+.dark li.auto .fc:hover { background: #9BE9C8; }
+.base { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; border-radius: 16px; padding: 18px 22px; border: 2px dashed #5E8C7E; }
+.base .st { font: 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mint); margin-bottom: 4px; }
+.base p { color: #D8EEE4; max-width: 60ch; }
+.bacts { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.bacts a { color: var(--mint); font-weight: 600; font-size: 15px; }
+.flfoot { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 14px; color: var(--hero-muted); }
+.legend { display: flex; gap: 18px; }
+.legend i { display: inline-block; width: 13px; height: 13px; border-radius: 4px; margin-right: 7px; vertical-align: -1px; }
+.legend i.a { background: var(--mint); }
+.legend i.p { box-shadow: inset 0 0 0 1.5px #5E8C7E; background: #163F35; }
+@media (max-width: 900px) {
+  .bracket { display: block; margin-bottom: 22px; }
+  .bracket span { display: block; text-align: left; }
+  .bracket i { display: inline; }
+  .fl { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .fl li + li::before { left: 50%; top: -29px; transform: translateX(-50%) rotate(90deg); }
+  .fc { margin-right: 10px; }
+}
+
 [hidden] { display: none !important; }
 .videorow { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
 .video { margin: 0; display: grid; gap: 8px; }
@@ -231,29 +285,43 @@ var VARIANT = (function () {
 </script>
 
 <main>
-<section id="idag">
+<section id="idag" class="flowsec">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Det findes i dag</p>
-      <h2>Jobsigte bliver bygget i to trin</h2>
+      <p class="eyebrow">Sådan foregår det i dag</p>
+      <h2>Jobsøgning i hånden</h2>
+      <p class="lead">Sådan forløber en jobsøgning uden værktøjer, fra muligheder til opfølgning.</p>
     </div>
-    <div class="today">
-      <div class="now"><span class="st">Trin 1 · findes nu</span><h3>Jobrapporten</h3>
-        <p>Finder og scorer de opslag, der passer til dig.</p>
-        <a href="#jobrapporten">Se jobrapporten</a></div>
-      <div class="later"><span class="st">Trin 2 · på venteliste</span><h3>Arbejdsbordet</h3>
-        <p>Holder dig fast på opfølgningen, til opgaverne er klaret.</p>
-        <a href="#arbejdsbordet">Se arbejdsbordet</a></div>
+    <div class="bracket" aria-hidden="true"><span><i>Trin 2–5 · </i>For hver stilling · flere i gang ad gangen</span></div>
+    <ol class="fl"><li><div class="fc"><span class="fn">1 · Find</span><h3>Find muligheder</h3><p>Jobportaler, dit netværk og rekrutteringsbureauer.</p><span class="who">Dig</span></div></li><li class="stack"><span class="lay" aria-hidden="true"></span><div class="fc"><span class="fn">2 · Vurder</span><h3>Vurder stillingen</h3><p>Læser opslaget eller taler med kontakten om, hvad der skal til.</p><span class="who">Dig</span></div></li><li class="stack"><span class="lay" aria-hidden="true"></span><div class="fc"><span class="fn">3 · Søg</span><h3>Skriv CV og ansøgning</h3><p>Tilpasser CV og ansøgning til stillingen.</p><span class="who">Dig</span></div></li><li class="stack"><span class="lay" aria-hidden="true"></span><div class="fc"><span class="fn">4 · Samtale</span><h3>Forbered samtalen</h3><p>Samler eksempler og mulige spørgsmål.</p><span class="who">Dig</span></div></li><li class="stack"><span class="lay" aria-hidden="true"></span><div class="fc"><span class="fn">5 · Følg op</span><h3>Følg op</h3><p>Skriver til virksomheden, bureauet eller kontakten.</p><span class="who">Dig</span></div></li></ol>
+    <p class="flnote">Trin 2–5 gentages for hver stilling, ofte for flere stillinger på samme tid.</p>
+  </div>
+</section>
+
+<section id="flow" class="flowsec dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Med Jobsigte</p>
+      <h2>Jobsøgning med Jobsigte</h2>
+      <p class="lead">Jobrapporten finder opslagene. Prompts hjælper med hvert trin. Arbejdsbordet skal holde det hele sammen.</p>
     </div>
+    <div class="bracket" aria-hidden="true"><span><i>Trin 2–5 · </i>For hver stilling · flere i gang ad gangen</span></div>
+    <ol class="fl"><li class="auto" id="jobrapporten"><a class="fc" href="jobrapport.html" data-count="flow-find"><span class="fn">1 · Find</span><h3>Daglig jobrapport</h3><p>Finder, scorer og forklarer nye opslag. Netværk og bureauer passer du selv.</p><span class="who">Kører selv</span><span class="go">Sæt den op →</span></a></li><li class="stack"><span class="lay" aria-hidden="true"></span><a class="fc" href="prompts.html#vurder" data-count="flow-vurder"><span class="fn">2 · Vurder</span><h3>Match-analyse</h3><p>Stiller kravene op mod dine beviser og viser hullerne.</p><span class="who">Prompt + dig</span><span class="go">Se prompten →</span></a></li><li class="stack"><span class="lay" aria-hidden="true"></span><a class="fc" href="prompts.html#soeg" data-count="flow-soeg"><span class="fn">3 · Søg</span><h3>CV, ansøgning og LinkedIn</h3><p>Laver udkast målrettet stillingen. Du retter til.</p><span class="who">Prompt + dig</span><span class="go">Se prompterne →</span></a></li><li class="stack"><span class="lay" aria-hidden="true"></span><a class="fc" href="prompts.html#samtale" data-count="flow-samtale"><span class="fn">4 · Samtale</span><h3>Jobsamtale</h3><p>Forbereder spørgsmål og dine eksempler.</p><span class="who">Prompt + dig</span><span class="go">Se prompten →</span></a></li><li class="stack"><span class="lay" aria-hidden="true"></span><a class="fc" href="prompts.html#foelgop" data-count="flow-foelgop"><span class="fn">5 · Følg op</span><h3>Status og opfølgning</h3><p>Ugentligt overblik over alle stillinger og et udkast til beskeden.</p><span class="who">Prompt + dig</span><span class="go">Se prompterne →</span></a></li></ol>
+    <div class="base">
+      <div><p class="st">Arbejdsbordet · på venteliste</p>
+        <p>Ligger under alle fem trin. Samler alle stillinger med status, opgaver og kontakter, så du kan se, hvad der mangler.</p></div>
+      <div class="bacts"><button class="btn primary" type="button" data-fakedoor="flow">Prøv arbejdsbordet</button><a href="#arbejdsbordet" data-count="flow-se-video">Se videoen</a></div>
+    </div>
+    <div class="flfoot"><span class="legend"><span><i class="a"></i>Kører selv</span><span><i class="p"></i>Prompt, du styrer</span></span><span>Gratis prompts · jobrapporten kræver betalt ChatGPT eller Claude</span></div>
   </div>
 </section>
 
 <section id="arbejdsbordet">
   <div class="wrap videorow">
     <div class="head" style="margin:0">
-      <p class="eyebrow">Trin 2 · arbejdsbordet · på venteliste</p>
-      <h2>Arbejdsbordet holder dig fast på opfølgningen</h2>
-      <p class="lead">Jobrapporten finder stillingerne. Arbejdsbordet hjælper dig med det, der skal ske bagefter. Du får en to-do-liste, hvor opgaverne bliver stående, til de er klaret. Hver stilling har sine opgaver, noter og kontaktpersoner samlet ét sted.</p>
+      <p class="eyebrow">Arbejdsbordet · på venteliste</p>
+      <h2>Arbejdsbordet holder hele processen sammen</h2>
+      <p class="lead">Prompts hjælper med ét trin ad gangen. Arbejdsbordet samler alle dine stillinger ét sted. Hver stilling har sin status, sine opgaver, noter og kontaktpersoner. Opgaverne bliver stående, til de er klaret.</p>
       <p class="lead" style="margin-top:10px">Det kører i dag kun på min egen computer. Videoen viser det med opdigtede data.</p>
       <div class="ctas" style="margin-top:20px"><button class="btn solid" type="button" data-fakedoor="video">Prøv arbejdsbordet</button></div>
     </div>
@@ -262,27 +330,6 @@ var VARIANT = (function () {
       <div class="videoph" id="videoPh">Video af arbejdsbordet kommer her</div>
       <figcaption>Demo med opdigtede data. Uden lyd.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section id="jobrapporten">
-  <div class="wrap">
-    <div class="more">
-      <div><p class="eyebrow">Trin 1 · findes nu</p><h2>Jobrapporten</h2>
-        <p class="lead">En daglig rapport i din egen ChatGPT eller Claude. Den finder, scorer og forklarer de opslag, der passer til dig.</p>
-        <p class="lead" style="margin-top:8px;font-size:15px"><b>Gratis prompt · kræver betalt ChatGPT eller Claude.</b> Abonnementet skal til, fordi rapporten kører på et fast tidspunkt. Opsætning: 20–30 minutter.</p></div>
-      <a class="btn solid" href="jobrapport.html" data-count="teaser-jobrapport">Sæt jobrapporten op</a>
-    </div>
-  </div>
-</section>
-
-<section id="vaerktoej">
-  <div class="wrap">
-    <div class="more">
-      <div><p class="eyebrow">Gratis</p><h2>Flere prompts til jobsøgning</h2>
-        <p class="lead">Seks prompts til hele jobsøgningen: find stillinger, vurder dem, søg og følg op.</p></div>
-      <a class="btn solid" href="prompts.html" data-count="forside-til-prompts">Se alle prompts</a>
-    </div>
   </div>
 </section>
 
@@ -318,10 +365,10 @@ var VARIANT = (function () {
 
 <script>
 // ---- A/B-test: PRIMÆRE hændelser i GoatCounter (sammenlign pr. variant, fx -a og -b) ----
-//   klik-proev-arbejdsbordet-hero-<v> + klik-proev-arbejdsbordet-video-<v>   (klik på "Prøv arbejdsbordet")
+//   klik-proev-arbejdsbordet-hero-<v>, -flow-<v> og -video-<v>               (klik på "Prøv arbejdsbordet")
 //   klik-venteliste-aabnet-<v>                                               (åbner ventelisten fra dialogen)
 //   klik-snak-<v>                                                            ("Skriv dig op til en snak")
-// SEKUNDÆRE: klik-hero-*-<v> (knapperne i toppen), klik-teaser-jobrapport-<v>, klik-forside-til-prompts-<v>,
+// SEKUNDÆRE: klik-hero-*-<v> (knapperne i toppen), klik-flow-<trin>-<v> (kortene i flowet: find, vurder, soeg, samtale, foelgop), klik-flow-se-video-<v>,
 //   og kopier-prompt på jobrapport.html. Besøg tælles som /variant-a og /variant-b.
 // ---- Formularer: sættes i toppen af build_site.py (FORMULAR_VENTELISTE, FORMULAR_SNAK) ----
 var VENTELISTE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform";
