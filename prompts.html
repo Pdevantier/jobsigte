@@ -68,6 +68,19 @@ section + section { border-top: 1px solid var(--line); }
 .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
 .status { font-size: 14px; color: var(--green); font-weight: 600; min-height: 1.4em; }
 .fb { font-size: 14px; color: var(--muted); }
+dialog#fakedoor { position: fixed; max-width: 520px; width: calc(100% - 32px); border: 0; border-radius: 18px; padding: 28px; background: var(--bg); color: var(--fg); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+dialog#fakedoor::backdrop { background: rgba(10,30,25,.55); }
+dialog#fakedoor h2 { margin: 6px 0 12px; }
+dialog#fakedoor p + p, dialog#fakedoor p + form, dialog#fakedoor form + p { margin-top: 10px; }
+.fdmeta { font-size: 14px; color: var(--muted); }
+.fdclose { position: absolute; top: 10px; right: 12px; }
+.fdclose button { background: none; border: 0; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; }
+.mailform { margin-top: 18px; display: grid; gap: 8px; }
+.mailform label { font-weight: 600; font-size: 15px; }
+.mailrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.mailrow input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 16px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); }
+.mailrow input:focus-visible { outline: 3px solid var(--mint); outline-offset: 1px; }
+.mailtak:empty { display: none; }
 .card .extra { font-size: 14px; }
 details.show { border-top: 1px solid var(--line); }
 details.show > summary { cursor: pointer; padding: 12px 24px; font-weight: 600; color: var(--link); }
@@ -92,8 +105,8 @@ pre { margin: 0; padding: 20px 24px 24px; white-space: pre-wrap; word-break: bre
   <p class="eyebrow">Gratis · til ChatGPT og Claude</p>
   <h1>Prompts til jobsøgning</h1>
   <div class="top">
-    <p>Promptene er gratis. Jeg søger også testpersoner til arbejdsbordet, et værktøj til opfølgning i jobsøgningen.</p>
-    <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="testperson/top">Bliv testperson</a>
+    <p>Promptene er gratis. Jeg er ved at bygge en prototype af arbejdsbordet, et værktøj til opfølgning i jobsøgningen.</p>
+    <button class="btn primary" type="button" data-dlg data-ev="arbejdsbord/top">Prøv arbejdsbordet</button>
   </div>
 </div></header>
 <main>
@@ -112,7 +125,7 @@ pre { margin: 0; padding: 20px 24px 24px; white-space: pre-wrap; word-break: bre
       <button class="btn line" type="button" data-show="jobrapport" data-ev="vis/find/jobrapport" aria-expanded="false" aria-controls="jobrapport-box">Vis prompten</button>
       <span class="status" role="status" id="jobrapport-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/find/jobrapport">Fortæl mig, hvordan det gik</a> · <a href="jobrapport.html">Se, hvordan den virker</a></p>
+    <p class="fb"><a href="jobrapport.html">Se, hvordan den virker</a></p>
   </div>
   <details class="show" id="jobrapport-box"><summary>Prompten</summary><pre id="jobrapport-text">Du er min personlige jobsøgningsassistent. Vi skal sætte en daglig jobrapport op her i denne chat. Bagefter bruger jeg den samme chat til tre ting: de løbende rapporter, min feedback på stillingerne og hjælp til CV og ansøgninger. Skriv på det sprog, jeg skriver på.
 
@@ -245,7 +258,7 @@ Start nu med Trin 1.</pre></details>
       <button class="btn line" type="button" data-show="match-analyse" data-ev="vis/vurder/match-analyse" aria-expanded="false" aria-controls="match-analyse-box">Vis prompten</button>
       <span class="status" role="status" id="match-analyse-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/vurder/match-analyse">Fortæl mig, hvordan det gik</a></p>
+    
   </div>
   <details class="show" id="match-analyse-box"><summary>Prompten</summary><pre id="match-analyse-text">Du hjælper mig med at vurdere, om jeg skal søge en stilling. Jeg indsætter jobopslaget og mit CV nederst.
 
@@ -277,7 +290,7 @@ MIT CV:
       <button class="btn line" type="button" data-show="cv-ansoegning" data-ev="vis/soeg/cv-ansoegning" aria-expanded="false" aria-controls="cv-ansoegning-box">Vis prompten</button>
       <span class="status" role="status" id="cv-ansoegning-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/soeg/cv-ansoegning">Fortæl mig, hvordan det gik</a></p>
+    
   </div>
   <details class="show" id="cv-ansoegning-box"><summary>Prompten</summary><pre id="cv-ansoegning-text">Du hjælper mig med at skrive et målrettet CV og en ansøgning til én bestemt stilling.
 
@@ -315,7 +328,7 @@ Regler:
       <button class="btn line" type="button" data-show="linkedin-profil" data-ev="vis/soeg/linkedin-profil" aria-expanded="false" aria-controls="linkedin-profil-box">Vis prompten</button>
       <span class="status" role="status" id="linkedin-profil-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/soeg/linkedin-profil">Fortæl mig, hvordan det gik</a></p>
+    
   </div>
   <details class="show" id="linkedin-profil-box"><summary>Prompten</summary><pre id="linkedin-profil-text">Du er min coach og hjælper mig med at gøre min LinkedIn-profil stærkere.
 
@@ -359,7 +372,7 @@ Regler:
       <button class="btn line" type="button" data-show="jobsamtale" data-ev="vis/samtale/jobsamtale" aria-expanded="false" aria-controls="jobsamtale-box">Vis prompten</button>
       <span class="status" role="status" id="jobsamtale-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/samtale/jobsamtale">Fortæl mig, hvordan det gik</a></p>
+    
   </div>
   <details class="show" id="jobsamtale-box"><summary>Prompten</summary><pre id="jobsamtale-text">Du hjælper mig med at forberede mig til en jobsamtale.
 
@@ -396,7 +409,7 @@ Regler:
       <button class="btn line" type="button" data-show="ugentlig-status" data-ev="vis/foelgop/ugentlig-status" aria-expanded="false" aria-controls="ugentlig-status-box">Vis prompten</button>
       <span class="status" role="status" id="ugentlig-status-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/foelgop/ugentlig-status">Fortæl mig, hvordan det gik</a></p>
+    
   </div>
   <details class="show" id="ugentlig-status-box"><summary>Prompten</summary><pre id="ugentlig-status-text">Du hjælper mig med at holde styr på min jobsøgning. Jeg bruger dig én gang om ugen.
 
@@ -432,7 +445,7 @@ Regler:
       <button class="btn line" type="button" data-show="opfolgning" data-ev="vis/foelgop/opfolgning" aria-expanded="false" aria-controls="opfolgning-box">Vis prompten</button>
       <span class="status" role="status" id="opfolgning-status"></span>
     </div>
-    <p class="fb">Brugte du den? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="feedback/foelgop/opfolgning">Fortæl mig, hvordan det gik</a></p>
+    
   </div>
   <details class="show" id="opfolgning-box"><summary>Prompten</summary><pre id="opfolgning-text">Du hjælper mig med at skrive en kort opfølgningsbesked.
 
@@ -459,17 +472,24 @@ Regler:
   <h3>Prompts kan hjælpe et stykke ad vejen</h3>
   <p>Men en chat holder ikke selv øje med dine opgaver. Den ved kun det, du fortæller den, og den siger ikke til, når en opfølgning er glemt.</p>
   <p>Det er det, arbejdsbordet skal løse: opgaver, der bliver stående, til de er klaret.</p>
-  <div class="ctas" style="margin-top:8px"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="venteliste/foelgop">Skriv dig op til ventelisten</a></div>
+  <div class="ctas" style="margin-top:8px"><button class="btn primary" type="button" data-dlg data-ev="arbejdsbord/foelgop">Prøv arbejdsbordet</button></div>
 </div>
 </div>
-</div></section>
-<section><div class="wrap">
-  <div class="news">
-    <div><h3>Få en ny prompt, når jeg laver en</h3><p class="lead" style="margin-top:6px">Skriv dig op, så sender jeg den, når den er klar.</p></div>
-    <a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/viewform" target="_blank" rel="noopener" data-ev="ny-prompt/bund">Få nye prompts</a>
-  </div>
 </div></section>
 </main>
+<dialog id="fakedoor" aria-labelledby="fdTitle">
+  <form method="dialog" class="fdclose"><button aria-label="Luk">×</button></form>
+  <p class="eyebrow">Ærligt svar</p>
+  <h2 id="fdTitle">Arbejdsbordet er ikke klar endnu</h2>
+  <p>Jeg er ved at bygge en prototype, som andre kan prøve. Indtil nu har arbejdsbordet kun kørt på min egen computer.</p>
+  <form class="mailform" id="mailForm" hidden>
+    <label for="mailInput">Få besked, når du kan prøve prototypen</label>
+    <div class="mailrow"><input id="mailInput" name="email" type="email" required autocomplete="email" placeholder="din@mail.dk"><button class="btn solid" type="submit">Giv mig besked</button></div>
+    <p class="fdmeta">Jeg bruger kun din e-mail til den besked og sletter den, når forsøget er slut. <a href="privatliv.html">Sådan behandler jeg dine data</a>.</p>
+  </form>
+  <p class="fdmeta mailtak" id="mailTak" role="status"></p>
+  <p class="fdmeta" style="margin-top:14px">Indtil da kan du bruge <a href="jobrapport.html#prompt" id="fdPrompt">den gratis jobrapport</a> i din egen ChatGPT eller Claude.</p>
+</dialog>
 <footer class="foot"><div class="in"><span>Bygget af <a href="https://www.linkedin.com/in/petersonderskov" target="_blank" rel="noopener" data-count="linkedin-bund">Peter</a>, til min egen jobsøgning</span><span>Funktioner i ChatGPT og Claude kan ændre sig · <a href="privatliv.html">Privatliv</a></span></div></footer>
 <script>
 (function () {
@@ -481,6 +501,10 @@ Regler:
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path + suffix, title: path + suffix, event: true }); } catch (e) {}
   }
   document.querySelectorAll('a[data-ev]').forEach(function (a) { a.addEventListener('click', function () { tael(a.dataset.ev); }); });
+  var dlg = document.getElementById('fakedoor');
+  document.querySelectorAll('[data-dlg]').forEach(function (b) {
+    b.addEventListener('click', function () { tael(b.dataset.ev); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+  });
 
   var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
   function vaelg(id, fokus) {
@@ -528,6 +552,25 @@ Regler:
         var r = document.createRange(); r.selectNodeContents(pre);
         var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); flash('Markeret – tryk Cmd/Ctrl+C'); });
     });
+  });
+})();
+</script>
+<script>
+(function () {
+  var A = "https://docs.google.com/forms/d/e/1FAIpQLSc7TEZc-fDfzj8xe3jFj34gz5QL2TZ9JMcU6Ehl7ZisgF-Cgw/formResponse", F = "entry.1883637301";
+  var f = document.getElementById('mailForm'), tak = document.getElementById('mailTak'), dlg = document.getElementById('fakedoor');
+  var luk = document.getElementById('fdPrompt'); if (luk) luk.addEventListener('click', function () { dlg.close && dlg.close(); });
+  if (!f || !/^https:\/\/docs\.google\.com\/forms\/.+\/formResponse$/.test(A) || !/^entry\.\d+$/.test(F)) return;
+  f.hidden = false;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(); d.append(F, f.email.value.trim());
+    var knap = f.querySelector('button'); knap.disabled = true;
+    fetch(A, { method: 'POST', mode: 'no-cors', body: d }).then(function () {
+      f.hidden = true; tak.textContent = 'Tak. Jeg skriver til dig, når du kan prøve prototypen.';
+      var v = null; try { v = localStorage.getItem('jobsigte-variant'); } catch (x) {}
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'mail-tilmeldt' + (v === 'a' || v === 'b' ? '-' + v : ''), title: 'mail-tilmeldt', event: true }); } catch (x) {}
+    }).catch(function () { knap.disabled = false; tak.textContent = 'Det gik ikke. Prøv igen om lidt.'; });
   });
 })();
 </script>
